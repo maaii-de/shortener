@@ -64,7 +64,8 @@ The theme follows the OS color scheme using Catppuccin Latte (light) and Catppuc
 bun run dev                                          # Start Vite dev server on port 3000
 bun run build                                        # Build client and SSR bundles + regenerate route tree
 bun run preview                                      # Preview the production build locally
-bun run deploy                                       # Build and deploy to Cloudflare Workers
+bun run deploy                                          # Deploy to Cloudflare Workers with cf
+bun run cf-typegen                                      # Generate Cloudflare runtime types
 node --test src/lib/links.test.ts src/lib/auth.test.ts  # Run unit tests
 bunx tsc --noEmit                                    # Typecheck
 bunx eslint src/                                     # Lint application source

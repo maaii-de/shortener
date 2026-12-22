@@ -19,7 +19,7 @@ export const Route = createFileRoute('/api/shorten')({
 
         let body: { url?: unknown }
         try {
-          body = (await request.json()) as { url?: unknown }
+          body = await request.json<{ url?: unknown }>()
         } catch {
           return Response.json(
             { error: 'Invalid JSON body' },

@@ -12,3 +12,8 @@ dist-ssr
 __unconfig*
 todos.json
 .taste-skill
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/

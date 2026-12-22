@@ -46,7 +46,7 @@ function Home() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url }),
       })
-      const data = (await res.json()) as ShortenResponse
+      const data = await res.json<ShortenResponse>()
       if (!res.ok) {
         throw new Error(data.error || 'Could not shorten link')
       }

@@ -69,7 +69,7 @@ export const Route = createFileRoute('/auth/callback')({
           return fail('oauth_failed')
         }
 
-        const tokenData = (await tokenRes.json()) as DiscordTokenResponse
+        const tokenData = await tokenRes.json<DiscordTokenResponse>()
         if (!tokenData.access_token) {
           return fail('oauth_failed')
         }
@@ -81,7 +81,7 @@ export const Route = createFileRoute('/auth/callback')({
           return fail('oauth_failed')
         }
 
-        const discordUser = (await userRes.json()) as DiscordUserResponse
+        const discordUser = await userRes.json<DiscordUserResponse>()
         if (!discordUser.id || !discordUser.username) {
           return fail('oauth_failed')
         }

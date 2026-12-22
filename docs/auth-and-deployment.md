@@ -45,23 +45,25 @@ Defined in `db/init.sql`:
 
 ## Deploying to Cloudflare Workers
 
-1. Authenticate with Wrangler:
+Configuration lives in `cloudflare.config.ts` (deployed with the `cf` CLI).
+
+1. Authenticate with Cloudflare:
 
    ```bash
-   npx wrangler login
+   cf auth login
    ```
 
-2. Set production secrets (never commit `.env` or put secrets in `wrangler.jsonc`):
+2. Set production secrets (never commit `.env` or put secrets in `cloudflare.config.ts`):
 
    ```bash
-   npx wrangler secret put DATABASE_URL
-   npx wrangler secret put DISCORD_CLIENT_ID
-   npx wrangler secret put DISCORD_CLIENT_SECRET
-   npx wrangler secret put SESSION_SECRET
-   npx wrangler secret put DISCORD_ALLOWED_USER_IDS
+   cf workers secrets update DATABASE_URL --text "..."
+   cf workers secrets update DISCORD_CLIENT_ID --text "..."
+   cf workers secrets update DISCORD_CLIENT_SECRET --text "..."
+   cf workers secrets update SESSION_SECRET --text "..."
+   cf workers secrets update DISCORD_ALLOWED_USER_IDS --text "..."
    ```
 
-   Optionally set `DISCORD_REDIRECT_URI` if you want to pin the callback URL explicitly.
+   Optionally pin `DISCORD_REDIRECT_URI` with `bindings.text(...)` in `cloudflare.config.ts`.
 
 3. Build and deploy:
 
