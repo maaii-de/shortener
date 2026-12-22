@@ -53,7 +53,7 @@ Configuration lives in `cloudflare.config.ts` (deployed with the `cf` CLI).
    cf auth login
    ```
 
-2. Set production secrets (never commit `.env` or put secrets in `cloudflare.config.ts`):
+2. Set production secrets (never commit `.dev.vars` or put secrets in `cloudflare.config.ts`). Upload all values at once with `cf deploy --secrets-file .dev.vars`, or set them individually:
 
    ```bash
    cf workers secrets update DATABASE_URL --text "..."

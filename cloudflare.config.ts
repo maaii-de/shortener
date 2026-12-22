@@ -1,8 +1,9 @@
 import { bindings, defineConfig } from 'cf/config'
 
 export default defineConfig({
+  accountId: 'd1f8705390511a1407c0d205ea263205',
   worker: {
-    name: 'tanstack-start-app',
+    name: 'shortener',
     compatibilityDate: '2025-09-02',
     compatibilityFlags: ['nodejs_compat'],
     entrypoint: '@tanstack/react-start/server-entry',
@@ -12,6 +13,13 @@ export default defineConfig({
       DISCORD_CLIENT_SECRET: bindings.secret(),
       SESSION_SECRET: bindings.secret(),
       DISCORD_ALLOWED_USER_IDS: bindings.secret(),
+    },
+    observability: {
+      logs: {
+        enabled: true,
+        invocationLogs: true,
+        persist: true,
+      },
     },
   },
 })

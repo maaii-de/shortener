@@ -31,10 +31,10 @@ The theme follows the OS color scheme using Catppuccin Latte (light) and Catppuc
    bun install
    ```
 
-2. Create `.env` from `.env.example` and configure the environment variables:
+2. Create `.dev.vars` from `.dev.vars.example` and configure the environment variables:
 
    ```bash
-   cp .env.example .env
+   cp .dev.vars.example .dev.vars
    ```
 
    | Variable                   | Required | Description                                                                                                          |
