@@ -15,10 +15,18 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: 'maaii.de',
+      },
+      {
+        name: 'description',
+        content: 'maaii.de — URL shortener and API.',
       },
     ],
     links: [
+      {
+        rel: 'stylesheet',
+        href: '/fonts/font.css',
+      },
       {
         rel: 'stylesheet',
         href: appCss,

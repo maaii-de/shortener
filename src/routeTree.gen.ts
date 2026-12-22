@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CodeRouteImport } from './routes/$code'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as DocsRouteImport } from './routes/docs'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ApiLinksRouteImport } from './routes/api/links'
+import { Route as ApiShortenRouteImport } from './routes/api/shorten'
+import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
+import { Route as AuthDiscordRouteImport } from './routes/auth/discord'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CodeRoute = CodeRouteImport.update({
+  id: '/$code',
+  path: '/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLinksRoute = ApiLinksRouteImport.update({
+  id: '/api/links',
+  path: '/api/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiShortenRoute = ApiShortenRouteImport.update({
+  id: '/api/shorten',
+  path: '/api/shorten',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthDiscordRoute = AuthDiscordRouteImport.update({
+  id: '/auth/discord',
+  path: '/auth/discord',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$code': typeof CodeRoute
+  '/admin': typeof AdminRoute
+  '/docs': typeof DocsRoute
+  '/login': typeof LoginRoute
+  '/api/links': typeof ApiLinksRoute
+  '/api/shorten': typeof ApiShortenRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/discord': typeof AuthDiscordRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$code': typeof CodeRoute
+  '/admin': typeof AdminRoute
+  '/docs': typeof DocsRoute
+  '/login': typeof LoginRoute
+  '/api/links': typeof ApiLinksRoute
+  '/api/shorten': typeof ApiShortenRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/discord': typeof AuthDiscordRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$code': typeof CodeRoute
+  '/admin': typeof AdminRoute
+  '/docs': typeof DocsRoute
+  '/login': typeof LoginRoute
+  '/api/links': typeof ApiLinksRoute
+  '/api/shorten': typeof ApiShortenRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/discord': typeof AuthDiscordRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$code'
+    | '/admin'
+    | '/docs'
+    | '/login'
+    | '/api/links'
+    | '/api/shorten'
+    | '/auth/callback'
+    | '/auth/discord'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$code'
+    | '/admin'
+    | '/docs'
+    | '/login'
+    | '/api/links'
+    | '/api/shorten'
+    | '/auth/callback'
+    | '/auth/discord'
+  id:
+    | '__root__'
+    | '/'
+    | '/$code'
+    | '/admin'
+    | '/docs'
+    | '/login'
+    | '/api/links'
+    | '/api/shorten'
+    | '/auth/callback'
+    | '/auth/discord'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CodeRoute: typeof CodeRoute
+  AdminRoute: typeof AdminRoute
+  DocsRoute: typeof DocsRoute
+  LoginRoute: typeof LoginRoute
+  ApiLinksRoute: typeof ApiLinksRoute
+  ApiShortenRoute: typeof ApiShortenRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
+  AuthDiscordRoute: typeof AuthDiscordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$code': {
+      id: '/$code'
+      path: '/$code'
+      fullPath: '/$code'
+      preLoaderRoute: typeof CodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/links': {
+      id: '/api/links'
+      path: '/api/links'
+      fullPath: '/api/links'
+      preLoaderRoute: typeof ApiLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/shorten': {
+      id: '/api/shorten'
+      path: '/api/shorten'
+      fullPath: '/api/shorten'
+      preLoaderRoute: typeof ApiShortenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/discord': {
+      id: '/auth/discord'
+      path: '/auth/discord'
+      fullPath: '/auth/discord'
+      preLoaderRoute: typeof AuthDiscordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CodeRoute: CodeRoute,
+  AdminRoute: AdminRoute,
+  DocsRoute: DocsRoute,
+  LoginRoute: LoginRoute,
+  ApiLinksRoute: ApiLinksRoute,
+  ApiShortenRoute: ApiShortenRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
+  AuthDiscordRoute: AuthDiscordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
