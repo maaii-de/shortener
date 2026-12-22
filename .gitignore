@@ -17,3 +17,5 @@ todos.json
 !.dev.vars.example
 !.env.example
 .cloudflare/
+
+review_log

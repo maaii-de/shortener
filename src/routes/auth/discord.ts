@@ -11,13 +11,13 @@ export const Route = createFileRoute('/auth/discord')({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const origin = resolveRequestOrigin(request)
+        const origin = resolveRequestOrigin(request, process.env.PUBLIC_ORIGIN)
         const config = getDiscordConfig(origin)
         if (!config) {
           return new Response(null, {
             status: 302,
             headers: {
-              Location: `${origin}/login?error=config`,
+              Location: '/login?error=config',
               'Cache-Control': 'no-store',
             },
           })

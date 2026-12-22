@@ -9,12 +9,7 @@ import {
 import { authMiddleware } from './auth-middleware'
 import type { LinkRecord } from './links'
 import { isValidCode, normalizeUrl } from './links'
-import {
-  deleteLinkByCode,
-  insertShortLink,
-  listRecentLinks,
-  toLinkRecord,
-} from './links.server'
+import { deleteLinkByCode, insertShortLink, toLinkRecord } from './links.server'
 import {
   getEnvWhitelistIds,
   getOrigin,
@@ -82,13 +77,6 @@ export const getHomeContext = createServerFn({ method: 'GET' }).handler(
     }
   },
 )
-
-export const listLinks = createServerFn({ method: 'GET' })
-  .middleware([authMiddleware])
-  .handler(async () => ({
-    origin: getOrigin(),
-    links: await listRecentLinks(50),
-  }))
 
 export const getAdminData = createServerFn({ method: 'GET' })
   .middleware([authMiddleware])

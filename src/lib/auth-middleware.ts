@@ -7,7 +7,7 @@ export const authMiddleware = createMiddleware({ type: 'function' }).server(
   async ({ next }) => {
     const request = getRequest()
     if (request.method !== 'GET' && request.method !== 'HEAD') {
-      if (!isSameHostRequest(request)) {
+      if (!isSameHostRequest(request, process.env.PUBLIC_ORIGIN)) {
         throw new Error('Origin check failed')
       }
     }

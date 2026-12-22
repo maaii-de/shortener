@@ -23,12 +23,12 @@ export const Route = createFileRoute('/auth/callback')({
     handlers: {
       GET: async ({ request }) => {
         const url = new URL(request.url)
-        const origin = resolveRequestOrigin(request)
+        const origin = resolveRequestOrigin(request, process.env.PUBLIC_ORIGIN)
         const fail = (errorCode: string) =>
           new Response(null, {
             status: 302,
             headers: {
-              Location: `${origin}/login?error=${errorCode}`,
+              Location: `/login?error=${errorCode}`,
               'Cache-Control': 'no-store',
             },
           })
@@ -60,28 +60,35 @@ export const Route = createFileRoute('/auth/callback')({
           code_verifier: oauth.verifier,
         })
 
-        const tokenRes = await fetch('https://discord.com/api/oauth2/token', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body,
-        })
-        if (!tokenRes.ok) {
+        let discordUser: DiscordUserResponse
+        try {
+          const tokenRes = await fetch('https://discord.com/api/oauth2/token', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body,
+          })
+          if (!tokenRes.ok) {
+            return fail('oauth_failed')
+          }
+
+          const tokenData = await tokenRes.json<DiscordTokenResponse>()
+          if (!tokenData.access_token) {
+            return fail('oauth_failed')
+          }
+
+          const userRes = await fetch('https://discord.com/api/users/@me', {
+            headers: { Authorization: `Bearer ${tokenData.access_token}` },
+          })
+          if (!userRes.ok) {
+            return fail('oauth_failed')
+          }
+
+          discordUser = await userRes.json<DiscordUserResponse>()
+        } catch (err) {
+          console.error('discord oauth exchange failed', err)
           return fail('oauth_failed')
         }
 
-        const tokenData = await tokenRes.json<DiscordTokenResponse>()
-        if (!tokenData.access_token) {
-          return fail('oauth_failed')
-        }
-
-        const userRes = await fetch('https://discord.com/api/users/@me', {
-          headers: { Authorization: `Bearer ${tokenData.access_token}` },
-        })
-        if (!userRes.ok) {
-          return fail('oauth_failed')
-        }
-
-        const discordUser = await userRes.json<DiscordUserResponse>()
         if (!discordUser.id || !discordUser.username) {
           return fail('oauth_failed')
         }
@@ -104,7 +111,7 @@ export const Route = createFileRoute('/auth/callback')({
         return new Response(null, {
           status: 302,
           headers: {
-            Location: `${origin}/admin`,
+            Location: '/admin',
             'Cache-Control': 'no-store',
           },
         })

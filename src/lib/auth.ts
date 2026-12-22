@@ -16,36 +16,37 @@ export interface OAuthStatePayload {
 }
 
 export const DISCORD_ID_RE = /^\d{17,20}$/
-const SAFE_HOST_RE = /^(?:[A-Za-z0-9.-]+|\[[0-9a-fA-F:]+\])(?::\d+)?$/
 
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 
-export function resolveRequestOrigin(request: Request): string {
-  const url = new URL(request.url)
-  const forwardedProto = request.headers
-    .get('x-forwarded-proto')
-    ?.split(',')[0]
-    ?.trim()
-    .toLowerCase()
-  const proto =
-    forwardedProto === 'https' || forwardedProto === 'http'
-      ? forwardedProto
-      : url.protocol.replace(/:$/, '')
-  const candidateHost =
-    request.headers.get('x-forwarded-host')?.split(',')[0]?.trim() ||
-    request.headers.get('host')?.trim() ||
-    url.host
-  const host = SAFE_HOST_RE.test(candidateHost) ? candidateHost : url.host
-  return `${proto}://${host}`
+export function resolveRequestOrigin(
+  request: Request,
+  configuredOrigin?: string,
+): string {
+  const trimmed = configuredOrigin?.trim()
+  if (trimmed) {
+    try {
+      const parsed = new URL(trimmed)
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin
+      }
+    } catch {
+      // Fall through to request URL origin
+    }
+  }
+  return new URL(request.url).origin
 }
 
-export function isSameHostRequest(request: Request): boolean {
+export function isSameHostRequest(
+  request: Request,
+  configuredOrigin?: string,
+): boolean {
   if (request.headers.get('sec-fetch-site')?.toLowerCase() === 'cross-site') {
     return false
   }
   const allowedHosts = new Set([
-    new URL(resolveRequestOrigin(request)).host.toLowerCase(),
+    new URL(resolveRequestOrigin(request, configuredOrigin)).host.toLowerCase(),
     new URL(request.url).host.toLowerCase(),
   ])
   const origin = request.headers.get('origin')

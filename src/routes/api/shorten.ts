@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { resolveRequestOrigin } from '#/lib/auth'
+import { normalizeUrl } from '#/lib/links'
 import { insertShortLink } from '#/lib/links.server'
 import { authenticateApiAccess } from '#/lib/session.server'
 
@@ -34,9 +35,24 @@ export const Route = createFileRoute('/api/shorten')({
           )
         }
 
+        let normalizedUrl: string
         try {
-          const link = await insertShortLink(body.url)
-          const origin = resolveRequestOrigin(request)
+          normalizedUrl = normalizeUrl(body.url)
+        } catch (err) {
+          return Response.json(
+            {
+              error: err instanceof Error ? err.message : 'Invalid URL',
+            },
+            { status: 400, headers: { 'Cache-Control': 'no-store' } },
+          )
+        }
+
+        try {
+          const link = await insertShortLink(normalizedUrl)
+          const origin = resolveRequestOrigin(
+            request,
+            process.env.PUBLIC_ORIGIN,
+          )
           return Response.json(
             {
               ...link,
@@ -45,11 +61,10 @@ export const Route = createFileRoute('/api/shorten')({
             { status: 201, headers: { 'Cache-Control': 'no-store' } },
           )
         } catch (err) {
+          console.error('shorten failed', err)
           return Response.json(
-            {
-              error: err instanceof Error ? err.message : 'Invalid URL',
-            },
-            { status: 400, headers: { 'Cache-Control': 'no-store' } },
+            { error: 'Internal server error' },
+            { status: 500, headers: { 'Cache-Control': 'no-store' } },
           )
         }
       },

@@ -26,14 +26,14 @@ Cookies automatically use the `__Host-` prefix and `Secure` flag on HTTPS reques
 - The plaintext key is returned exactly once on creation.
 - Revoking a key deletes its row from `api_keys`.
 
-## Request Origin & Proxy Resolution
+## Request Origin Resolution
 
-`resolveRequestOrigin(request)` in `src/lib/auth.ts` builds the public origin using:
+`resolveRequestOrigin(request, configuredOrigin)` in `src/lib/auth.ts` uses:
 
-1. `x-forwarded-proto` (`http` or `https` only), falling back to the request URL protocol.
-2. The first entry of `x-forwarded-host`, then `host`, then the request URL host — validated against a strict hostname regex before use.
+1. An explicit `PUBLIC_ORIGIN` binding (if configured as a valid `http:` or `https:` URL).
+2. Otherwise `new URL(request.url).origin`.
 
-This origin is used for OAuth redirect URIs, cookie security flags, API `shortUrl` responses, and `/docs` `curl` examples.
+Client-supplied `X-Forwarded-Host` and `X-Forwarded-Proto` headers are ignored to prevent open redirects and same-host bypasses. Internal OAuth redirects use relative paths (`/login?error=...`, `/admin`).
 
 ## Database Schema
 
@@ -56,11 +56,11 @@ Configuration lives in `cloudflare.config.ts` (deployed with the `cf` CLI).
 2. Set production secrets (never commit `.dev.vars` or put secrets in `cloudflare.config.ts`). Upload all values at once with `cf deploy --secrets-file .dev.vars`, or set them individually:
 
    ```bash
-   cf workers secrets update DATABASE_URL --text "..."
-   cf workers secrets update DISCORD_CLIENT_ID --text "..."
-   cf workers secrets update DISCORD_CLIENT_SECRET --text "..."
-   cf workers secrets update SESSION_SECRET --text "..."
-   cf workers secrets update DISCORD_ALLOWED_USER_IDS --text "..."
+   cf workers secrets update DATABASE_URL --worker shortener --type secret_text --text "..."
+   cf workers secrets update DISCORD_CLIENT_ID --worker shortener --type secret_text --text "..."
+   cf workers secrets update DISCORD_CLIENT_SECRET --worker shortener --type secret_text --text "..."
+   cf workers secrets update SESSION_SECRET --worker shortener --type secret_text --text "..."
+   cf workers secrets update DISCORD_ALLOWED_USER_IDS --worker shortener --type secret_text --text "..."
    ```
 
    Optionally pin `DISCORD_REDIRECT_URI` with `bindings.text(...)` in `cloudflare.config.ts`.
@@ -79,4 +79,3 @@ Configuration lives in `cloudflare.config.ts` (deployed with the `cf` CLI).
 
 - Admin and API link listings return the 50 newest links (no pagination).
 - Sessions are stateless HMAC cookies with a 7-day expiry. Rotating `SESSION_SECRET` invalidates all active sessions at once; removing a user from the whitelist revokes their access immediately without rotating the secret.
-- Missing valid-shaped short codes (`/$code`) currently render the `Link not found` React page via TanStack Start SSR without forcing an HTTP `404` status code.

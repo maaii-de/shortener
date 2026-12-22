@@ -20,7 +20,7 @@ const SESSION_MAX_AGE = 60 * 60 * 24 * 7
 const OAUTH_MAX_AGE = 60 * 10
 
 export function getOrigin(): string {
-  return resolveRequestOrigin(getRequest())
+  return resolveRequestOrigin(getRequest(), process.env.PUBLIC_ORIGIN)
 }
 
 function isSecureRequest(): boolean {
@@ -190,6 +190,7 @@ export async function authenticateApiKey(
     UPDATE api_keys
     SET last_used_at = NOW()
     WHERE id = ${row.id}
+      AND (last_used_at IS NULL OR last_used_at < NOW() - INTERVAL '5 minutes')
   `
 
   return { ok: true, keyId: String(row.id), discordId: String(row.discord_id) }
@@ -210,7 +211,7 @@ export async function authenticateApiAccess(
     return { ok: true, mode: 'api-key', discordId: auth.discordId }
   }
 
-  if (isSameHostRequest(request)) {
+  if (isSameHostRequest(request, process.env.PUBLIC_ORIGIN)) {
     if (opts.allowAnonymousSameHost) {
       // shortcut: Origin/Referer can be spoofed by non-browser clients, matching public homepage shortener exposure; add Cloudflare rate limiting in production
       return { ok: true, mode: 'same-host' }

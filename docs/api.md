@@ -70,7 +70,7 @@ Response (`201 Created`):
 }
 ```
 
-Errors: `400` invalid JSON or URL, `401` missing/invalid key (or cross-host without key), `403` key owner is not whitelisted.
+Errors: `400` invalid JSON or URL, `401` missing/invalid key (or cross-host without key), `403` key owner is not whitelisted, `500` internal server error (database failure).
 
 ### `GET /api/links`
 
@@ -118,7 +118,7 @@ Response (`200 OK`):
 }
 ```
 
-Errors: `400` invalid `code`, `401` missing/invalid key or session, `403` key owner is not whitelisted, `404` link not found.
+Errors: `400` invalid `code`, `401` missing/invalid key or session, `403` key owner is not whitelisted, `404` link not found, `500` internal server error (database failure).
 
 ### `DELETE /api/links?code=<code>`
 
@@ -139,7 +139,7 @@ Response (`200 OK`):
 }
 ```
 
-Errors: `400` missing or invalid `code`, `401` missing/invalid key or session, `403` key owner is not whitelisted, `404` link not found.
+Errors: `400` missing or invalid `code`, `401` missing/invalid key or session, `403` key owner is not whitelisted, `404` link not found, `500` internal server error (database failure).
 
 ### `GET /<code>`
 
@@ -147,4 +147,4 @@ Public redirect endpoint. Does not require authentication.
 
 - Valid existing code: atomically increments `clicks` and returns `302 Found` with `Location: <destination>` and `Cache-Control: no-store`.
 - Invalid code (for example `/favicon.ico`): returns `404 Not Found` without querying Postgres.
-- Valid-shaped missing code: falls through to the `Link not found` page.
+- Valid-shaped missing code: returns `404 Not Found` with the `Link not found` page.

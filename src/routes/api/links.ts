@@ -23,39 +23,47 @@ export const Route = createFileRoute('/api/links')({
         }
 
         const url = new URL(request.url)
-        const origin = resolveRequestOrigin(request)
+        const origin = resolveRequestOrigin(request, process.env.PUBLIC_ORIGIN)
         const code = url.searchParams.get('code')
 
-        if (code !== null) {
-          if (!isValidCode(code)) {
+        try {
+          if (code !== null) {
+            if (!isValidCode(code)) {
+              return Response.json(
+                { error: 'Invalid code' },
+                { status: 400, headers: { 'Cache-Control': 'no-store' } },
+              )
+            }
+            const link = await getLinkByCode(code)
+            if (!link) {
+              return Response.json(
+                { error: 'Link not found' },
+                { status: 404, headers: { 'Cache-Control': 'no-store' } },
+              )
+            }
             return Response.json(
-              { error: 'Invalid code' },
-              { status: 400, headers: { 'Cache-Control': 'no-store' } },
+              { ...link, shortUrl: `${origin}/${link.code}` },
+              { status: 200, headers: { 'Cache-Control': 'no-store' } },
             )
           }
-          const link = await getLinkByCode(code)
-          if (!link) {
-            return Response.json(
-              { error: 'Link not found' },
-              { status: 404, headers: { 'Cache-Control': 'no-store' } },
-            )
-          }
+
+          const links = await listRecentLinks(50)
           return Response.json(
-            { ...link, shortUrl: `${origin}/${link.code}` },
+            {
+              links: links.map((link) => ({
+                ...link,
+                shortUrl: `${origin}/${link.code}`,
+              })),
+            },
             { status: 200, headers: { 'Cache-Control': 'no-store' } },
           )
+        } catch (err) {
+          console.error('list links failed', err)
+          return Response.json(
+            { error: 'Internal server error' },
+            { status: 500, headers: { 'Cache-Control': 'no-store' } },
+          )
         }
-
-        const links = await listRecentLinks(50)
-        return Response.json(
-          {
-            links: links.map((link) => ({
-              ...link,
-              shortUrl: `${origin}/${link.code}`,
-            })),
-          },
-          { status: 200, headers: { 'Cache-Control': 'no-store' } },
-        )
       },
 
       DELETE: async ({ request }) => {
@@ -78,18 +86,26 @@ export const Route = createFileRoute('/api/links')({
           )
         }
 
-        const deleted = await deleteLinkByCode(code)
-        if (!deleted) {
+        try {
+          const deleted = await deleteLinkByCode(code)
+          if (!deleted) {
+            return Response.json(
+              { error: 'Link not found' },
+              { status: 404, headers: { 'Cache-Control': 'no-store' } },
+            )
+          }
+
           return Response.json(
-            { error: 'Link not found' },
-            { status: 404, headers: { 'Cache-Control': 'no-store' } },
+            { deleted: code },
+            { status: 200, headers: { 'Cache-Control': 'no-store' } },
+          )
+        } catch (err) {
+          console.error('delete link failed', err)
+          return Response.json(
+            { error: 'Internal server error' },
+            { status: 500, headers: { 'Cache-Control': 'no-store' } },
           )
         }
-
-        return Response.json(
-          { deleted: code },
-          { status: 200, headers: { 'Cache-Control': 'no-store' } },
-        )
       },
     },
   },

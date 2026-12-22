@@ -79,27 +79,23 @@ test('generateApiKey returns prefixed unique keys', () => {
   assert.notEqual(a.rawKey, b.rawKey)
 })
 
-test('resolveRequestOrigin honors proxy and host headers safely', () => {
+test('resolveRequestOrigin ignores x-forwarded-host and honors configuredOrigin', () => {
   const direct = new Request('http://127.0.0.1:3000/api/shorten')
   assert.equal(resolveRequestOrigin(direct), 'http://127.0.0.1:3000')
 
-  const proxied = new Request('http://127.0.0.1:3000/api/shorten', {
+  const spoofed = new Request('http://127.0.0.1:3000/api/shorten', {
     headers: {
       'x-forwarded-proto': 'https',
-      'x-forwarded-host': 'maaii.de',
+      'x-forwarded-host': 'evil.example',
     },
   })
-  assert.equal(resolveRequestOrigin(proxied), 'https://maaii.de')
+  assert.equal(resolveRequestOrigin(spoofed), 'http://127.0.0.1:3000')
 
-  const viaHost = new Request('http://127.0.0.1:3000/docs', {
-    headers: { host: 'maaii.de' },
-  })
-  assert.equal(resolveRequestOrigin(viaHost), 'http://maaii.de')
+  const configured = resolveRequestOrigin(spoofed, 'https://maaii.de')
+  assert.equal(configured, 'https://maaii.de')
 
-  const badHost = new Request('http://127.0.0.1:3000/docs', {
-    headers: { 'x-forwarded-host': 'evil.com/path with spaces' },
-  })
-  assert.equal(resolveRequestOrigin(badHost), 'http://127.0.0.1:3000')
+  const invalidConfigured = resolveRequestOrigin(spoofed, 'not-a-url')
+  assert.equal(invalidConfigured, 'http://127.0.0.1:3000')
 })
 
 test('isSameHostRequest validates origin, referer, and sec-fetch-site', () => {
@@ -108,14 +104,19 @@ test('isSameHostRequest validates origin, referer, and sec-fetch-site', () => {
   })
   assert.equal(isSameHostRequest(sameOrigin), true)
 
-  const sameForwarded = new Request('http://127.0.0.1:3000/api/shorten', {
+  const spoofedForwarded = new Request('http://127.0.0.1:3000/api/shorten', {
     headers: {
       'x-forwarded-proto': 'https',
-      'x-forwarded-host': 'maaii.de',
-      origin: 'https://maaii.de',
+      'x-forwarded-host': 'evil.example',
+      origin: 'https://evil.example',
     },
   })
-  assert.equal(isSameHostRequest(sameForwarded), true)
+  assert.equal(isSameHostRequest(spoofedForwarded), false)
+
+  const configuredOrigin = new Request('http://127.0.0.1:3000/api/shorten', {
+    headers: { origin: 'https://maaii.de' },
+  })
+  assert.equal(isSameHostRequest(configuredOrigin, 'https://maaii.de'), true)
 
   const sameReferer = new Request('http://127.0.0.1:3000/api/shorten', {
     headers: { referer: 'http://127.0.0.1:3000/' },

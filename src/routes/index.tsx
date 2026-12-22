@@ -46,9 +46,14 @@ function Home() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url }),
       })
-      const data = await res.json<ShortenResponse>()
-      if (!res.ok) {
-        throw new Error(data.error || 'Could not shorten link')
+      let data: ShortenResponse | null = null
+      try {
+        data = await res.json<ShortenResponse>()
+      } catch {
+        data = null
+      }
+      if (!res.ok || !data?.code) {
+        throw new Error(data?.error || `Request failed (${res.status})`)
       }
       setLatest({
         ...data,

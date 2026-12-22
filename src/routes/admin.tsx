@@ -44,6 +44,7 @@ function formatDate(iso: string | null): string {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
+    timeZone: 'UTC',
   })
 }
 
@@ -323,6 +324,15 @@ function AdminPage() {
                 </span>
               </div>
             </div>
+
+            {error ? (
+              <p
+                role="alert"
+                className="bg-(--danger-bg) px-4 py-2.5 border border-(--danger-line) rounded-md text-(--danger) text-sm"
+              >
+                {error}
+              </p>
+            ) : null}
           </div>
 
           <div className="work" onFocus={handleCellFocus}>

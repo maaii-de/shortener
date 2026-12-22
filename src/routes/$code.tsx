@@ -29,6 +29,9 @@ export const Route = createFileRoute('/$code')({
           })
         }
 
+        const { setResponseStatus } =
+          await import('@tanstack/react-start/server')
+        setResponseStatus(404)
         return next()
       },
     },
