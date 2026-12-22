@@ -88,7 +88,7 @@ function AdminPage() {
     }
   }
 
-  const handleShorten = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleShorten = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (submitting) return
     setError(null)
@@ -225,7 +225,7 @@ function AdminPage() {
   return (
     <main>
       <header className="ts-admin-head">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap justify-between items-center gap-4">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link to="/" className="ts-brand">
               maaii.de
@@ -261,19 +261,19 @@ function AdminPage() {
                   alt=""
                   width={28}
                   height={28}
-                  className="rounded-full border border-[var(--line)]"
+                  className="border border-(--line) rounded-full"
                 />
               ) : null}
-              <span className="font-medium text-[var(--ink)]">
+              <span className="font-medium text-(--ink)">
                 {user.displayName}
               </span>
-              <span className="text-[var(--muted)]">{`@${user.username}`}</span>
+              <span className="text-(--muted)">{`@${user.username}`}</span>
             </div>
             <button
               type="button"
               onClick={handleLogout}
               disabled={signingOut}
-              className="cursor-pointer rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="bg-(--surface) disabled:opacity-60 px-3 py-1.5 border border-(--line) hover:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) text-sm cursor-pointer disabled:cursor-not-allowed"
             >
               {signingOut ? 'Signing out…' : 'Sign out'}
             </button>
@@ -293,7 +293,7 @@ function AdminPage() {
         >
           <div className="title">
             <h1 className="ts-title">Dashboard</h1>
-            <p className="mt-1 text-sm font-normal text-[var(--muted)]">
+            <p className="mt-1 font-normal text-(--muted) text-sm">
               Totals across maaii.de.
             </p>
           </div>
@@ -341,15 +341,12 @@ function AdminPage() {
               <tbody>
                 {stats.topLinks.length === 0 ? (
                   <tr>
-                    <td
-                      colSpan={4}
-                      className="py-8 text-sm text-[var(--muted)]"
-                    >
+                    <td colSpan={4} className="py-8 text-(--muted) text-sm">
                       No links yet.{' '}
                       <Link
                         to="/admin"
                         search={{ tab: 'links' }}
-                        className="font-medium text-[var(--ink)] underline underline-offset-4"
+                        className="font-medium text-(--ink) underline underline-offset-4"
                       >
                         Create your first link
                       </Link>
@@ -364,18 +361,18 @@ function AdminPage() {
                           href={`/${link.code}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="font-mono text-[0.9375rem] font-semibold text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                          className="focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-mono font-semibold text-[0.9375rem] text-(--ink) decoration-(--line) hover:decoration-(--ink) underline underline-offset-4"
                         >
                           {`/${link.code}`}
                         </a>
                       </th>
-                      <td data-cell="url" className="max-w-[26rem]">
+                      <td data-cell="url" className="max-w-104">
                         <a
                           href={link.url}
                           target="_blank"
                           rel="noreferrer"
                           title={link.url}
-                          className="block truncate text-[0.9375rem] text-[var(--muted)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                          className="block focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 text-[0.9375rem] text-(--muted) hover:text-(--ink) truncate"
                         >
                           {link.url}
                         </a>
@@ -383,12 +380,12 @@ function AdminPage() {
                       <td
                         data-cell="clicks"
                         data-number=""
-                        className="text-[0.9375rem] font-medium text-[var(--ink)]"
+                        className="font-medium text-[0.9375rem] text-(--ink)"
                       >
                         {link.clicks}
                       </td>
                       <td data-cell="actions">
-                        <div className="flex flex-wrap items-center justify-end gap-2">
+                        <div className="flex flex-wrap justify-end items-center gap-2">
                           <button
                             type="button"
                             onClick={() =>
@@ -397,7 +394,7 @@ function AdminPage() {
                                 `${origin}/${link.code}`,
                               )
                             }
-                            className="cursor-pointer whitespace-nowrap rounded-md border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                            className="bg-(--paper) px-2.5 py-1.5 border border-(--line) hover:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) text-sm whitespace-nowrap cursor-pointer"
                           >
                             {copiedId === `top:${link.code}`
                               ? 'Copied'
@@ -415,7 +412,7 @@ function AdminPage() {
           <div className="scope">
             <span>
               Showing top{' '}
-              <strong className="font-semibold text-[var(--ink)]">
+              <strong className="font-semibold text-(--ink)">
                 {stats.topLinks.length}
               </strong>{' '}
               by clicks
@@ -423,7 +420,7 @@ function AdminPage() {
             <Link
               to="/admin"
               search={{ tab: 'links' }}
-              className="font-medium text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+              className="focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) decoration-(--line) hover:decoration-(--ink) underline underline-offset-4"
             >
               Manage shortened links
             </Link>
@@ -439,7 +436,7 @@ function AdminPage() {
         >
           <div className="title">
             <h1 className="ts-title">Shortened links</h1>
-            <p className="mt-1 text-sm font-normal text-[var(--muted)]">
+            <p className="mt-1 font-normal text-(--muted) text-sm">
               Paste a URL to create a short link and count clicks.
             </p>
           </div>
@@ -459,7 +456,7 @@ function AdminPage() {
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               disabled={submitting}
-              className="min-h-[2.875rem] flex-1 basis-[15rem] rounded-md border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 text-[0.96875rem] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] disabled:opacity-60"
+              className="flex-1 bg-(--surface) disabled:opacity-60 px-3.5 py-2 border border-(--line) focus:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 min-h-11.5 text-[0.96875rem] text-(--ink) placeholder:text-(--muted) basis-60"
             />
             <button type="submit" disabled={submitting} className="ts-button">
               {submitting ? 'Shortening…' : 'Shorten link'}
@@ -470,7 +467,7 @@ function AdminPage() {
             {error ? (
               <p
                 role="alert"
-                className="rounded-md border border-[var(--danger-line)] bg-[var(--danger-bg)] px-4 py-2.5 text-sm text-[var(--danger)]"
+                className="bg-(--danger-bg) px-4 py-2.5 border border-(--danger-line) rounded-md text-(--danger) text-sm"
               >
                 {error}
               </p>
@@ -480,31 +477,31 @@ function AdminPage() {
               <div
                 role="status"
                 aria-label="New short link"
-                className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--line)] bg-[var(--selected)] px-4 py-3"
+                className="flex flex-wrap justify-between items-center gap-3 bg-(--selected) px-4 py-3 border border-(--line) rounded-md"
               >
-                <div className="min-w-0 flex-1">
+                <div className="flex-1 min-w-0">
                   <a
                     href={`/${latest.code}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-[0.96875rem] font-semibold text-[var(--ink)] underline decoration-[var(--ink)] underline-offset-4 break-all"
+                    className="font-mono font-semibold text-[0.96875rem] text-(--ink) decoration-(--ink) underline underline-offset-4 break-all"
                   >
                     {`${origin}/${latest.code}`}
                   </a>
                   <p
                     title={latest.url}
-                    className="mt-0.5 truncate text-sm text-[var(--muted)]"
+                    className="mt-0.5 text-(--muted) text-sm truncate"
                   >
                     {latest.url}
                   </p>
                 </div>
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() =>
                       copyText(`new:${latest.code}`, `${origin}/${latest.code}`)
                     }
-                    className="cursor-pointer rounded-md border border-[var(--ink)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] hover:bg-[var(--paper)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                    className="bg-(--surface) hover:bg-(--paper) px-3 py-1.5 border border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) text-sm cursor-pointer"
                   >
                     {copiedId === `new:${latest.code}` ? 'Copied' : 'Copy link'}
                   </button>
@@ -512,7 +509,7 @@ function AdminPage() {
                     href={`/${latest.code}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                    className="bg-(--surface) px-3 py-1.5 border border-(--line) hover:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) text-sm"
                   >
                     Open link
                   </a>
@@ -540,10 +537,7 @@ function AdminPage() {
               <tbody>
                 {links.length === 0 ? (
                   <tr>
-                    <td
-                      colSpan={4}
-                      className="py-8 text-sm text-[var(--muted)]"
-                    >
+                    <td colSpan={4} className="py-8 text-(--muted) text-sm">
                       No links yet. Paste a URL above to create one.
                     </td>
                   </tr>
@@ -560,18 +554,18 @@ function AdminPage() {
                           href={`/${link.code}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="font-mono text-[0.9375rem] font-semibold text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                          className="focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-mono font-semibold text-[0.9375rem] text-(--ink) decoration-(--line) hover:decoration-(--ink) underline underline-offset-4"
                         >
                           {`/${link.code}`}
                         </a>
                       </th>
-                      <td data-cell="url" className="max-w-[26rem]">
+                      <td data-cell="url" className="max-w-104">
                         <a
                           href={link.url}
                           target="_blank"
                           rel="noreferrer"
                           title={link.url}
-                          className="block truncate text-[0.9375rem] text-[var(--muted)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                          className="block focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 text-[0.9375rem] text-(--muted) hover:text-(--ink) truncate"
                         >
                           {link.url}
                         </a>
@@ -579,12 +573,12 @@ function AdminPage() {
                       <td
                         data-cell="clicks"
                         data-number=""
-                        className="text-[0.9375rem] font-medium text-[var(--ink)]"
+                        className="font-medium text-[0.9375rem] text-(--ink)"
                       >
                         {link.clicks}
                       </td>
                       <td data-cell="actions">
-                        <div className="flex flex-wrap items-center justify-end gap-2">
+                        <div className="flex flex-wrap justify-end items-center gap-2">
                           <button
                             type="button"
                             onClick={() =>
@@ -593,7 +587,7 @@ function AdminPage() {
                                 `${origin}/${link.code}`,
                               )
                             }
-                            className="cursor-pointer whitespace-nowrap rounded-md border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                            className="bg-(--paper) px-2.5 py-1.5 border border-(--line) hover:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) text-sm whitespace-nowrap cursor-pointer"
                           >
                             {copiedId === `link:${link.code}`
                               ? 'Copied'
@@ -603,7 +597,7 @@ function AdminPage() {
                             type="button"
                             onClick={() => handleDeleteLink(link.code)}
                             disabled={busyId === `link:${link.code}`}
-                            className="cursor-pointer whitespace-nowrap rounded-md border border-transparent px-2.5 py-1.5 text-sm font-medium text-[var(--muted)] hover:border-[var(--danger-line)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="hover:bg-(--danger-bg) disabled:opacity-50 px-2.5 py-1.5 border border-transparent hover:border-(--danger-line) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--muted) hover:text-(--danger) text-sm whitespace-nowrap cursor-pointer disabled:cursor-not-allowed"
                           >
                             {busyId === `link:${link.code}`
                               ? 'Deleting…'
@@ -620,14 +614,14 @@ function AdminPage() {
 
           <div className="scope">
             <span>
-              <strong className="font-semibold text-[var(--ink)]">
+              <strong className="font-semibold text-(--ink)">
                 {links.length}
               </strong>{' '}
               {links.length === 1 ? 'link' : 'links'} listed
               {links.length === 50 ? ' (limit 50 newest)' : ''}
             </span>
             <span>
-              <strong className="font-semibold text-[var(--ink)]">
+              <strong className="font-semibold text-(--ink)">
                 {listedClicks}
               </strong>{' '}
               {listedClicks === 1 ? 'click' : 'clicks'} across listed links
@@ -644,7 +638,7 @@ function AdminPage() {
         >
           <div className="title">
             <h1 className="ts-title">API keys</h1>
-            <p className="mt-1 text-sm font-normal text-[var(--muted)]">
+            <p className="mt-1 font-normal text-(--muted) text-sm">
               Bearer keys work only while the owner stays whitelisted.
             </p>
           </div>
@@ -662,7 +656,7 @@ function AdminPage() {
               value={keyName}
               onChange={(e) => setKeyName(e.target.value)}
               disabled={submitting}
-              className="min-h-[2.875rem] flex-1 basis-[15rem] rounded-md border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 text-[0.96875rem] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] disabled:opacity-60"
+              className="flex-1 bg-(--surface) disabled:opacity-60 px-3.5 py-2 border border-(--line) focus:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 min-h-11.5 text-[0.96875rem] text-(--ink) placeholder:text-(--muted) basis-60"
             />
             <button type="submit" disabled={submitting} className="ts-button">
               {submitting ? 'Creating…' : 'Create key'}
@@ -673,7 +667,7 @@ function AdminPage() {
             {error ? (
               <p
                 role="alert"
-                className="rounded-md border border-[var(--danger-line)] bg-[var(--danger-bg)] px-4 py-2.5 text-sm text-[var(--danger)]"
+                className="bg-(--danger-bg) px-4 py-2.5 border border-(--danger-line) rounded-md text-(--danger) text-sm"
               >
                 {error}
               </p>
@@ -683,20 +677,20 @@ function AdminPage() {
               <div
                 role="status"
                 aria-label="New API key"
-                className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--line)] bg-[var(--selected)] px-4 py-3"
+                className="flex flex-wrap justify-between items-center gap-3 bg-(--selected) px-4 py-3 border border-(--line) rounded-md"
               >
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-[var(--ink)]">
+                <div className="flex-1 min-w-0">
+                  <p className="font-medium text-(--ink) text-sm">
                     Copy this key now. It is shown only once.
                   </p>
-                  <code className="mt-1 block break-all font-mono text-sm text-[var(--ink)]">
+                  <code className="block mt-1 font-mono text-(--ink) text-sm break-all">
                     {newRawKey}
                   </code>
                 </div>
                 <button
                   type="button"
                   onClick={() => copyText('rawkey', newRawKey)}
-                  className="shrink-0 cursor-pointer rounded-md border border-[var(--ink)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] hover:bg-[var(--paper)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                  className="bg-(--surface) hover:bg-(--paper) px-3 py-1.5 border border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) text-sm cursor-pointer shrink-0"
                 >
                   {copiedId === 'rawkey' ? 'Copied' : 'Copy key'}
                 </button>
@@ -719,10 +713,7 @@ function AdminPage() {
               <tbody>
                 {apiKeys.length === 0 ? (
                   <tr>
-                    <td
-                      colSpan={5}
-                      className="py-8 text-sm text-[var(--muted)]"
-                    >
+                    <td colSpan={5} className="py-8 text-(--muted) text-sm">
                       No API keys yet. Create one above.
                     </td>
                   </tr>
@@ -740,23 +731,23 @@ function AdminPage() {
                       <td
                         data-label="Owner"
                         data-code=""
-                        className="font-mono text-sm text-[var(--muted)]"
+                        className="font-mono text-(--muted) text-sm"
                       >
                         {key.discordId}
                       </td>
                       <td
                         data-label="Last used"
-                        className="text-sm text-[var(--muted)]"
+                        className="text-(--muted) text-sm"
                       >
                         {formatDate(key.lastUsedAt)}
                       </td>
                       <td data-cell="actions">
-                        <div className="flex flex-wrap items-center justify-end gap-2">
+                        <div className="flex flex-wrap justify-end items-center gap-2">
                           <button
                             type="button"
                             onClick={() => handleRevokeKey(key.id)}
                             disabled={busyId === `key:${key.id}`}
-                            className="cursor-pointer whitespace-nowrap rounded-md border border-transparent px-2.5 py-1.5 text-sm font-medium text-[var(--muted)] hover:border-[var(--danger-line)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="hover:bg-(--danger-bg) disabled:opacity-50 px-2.5 py-1.5 border border-transparent hover:border-(--danger-line) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--muted) hover:text-(--danger) text-sm whitespace-nowrap cursor-pointer disabled:cursor-not-allowed"
                           >
                             {busyId === `key:${key.id}`
                               ? 'Revoking…'
@@ -773,14 +764,14 @@ function AdminPage() {
 
           <div className="scope">
             <span>
-              <strong className="font-semibold text-[var(--ink)]">
+              <strong className="font-semibold text-(--ink)">
                 {apiKeys.length}
               </strong>{' '}
               {apiKeys.length === 1 ? 'key' : 'keys'} issued
             </span>
             <Link
               to="/docs"
-              className="font-medium text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--ink)]"
+              className="font-medium text-(--ink) decoration-(--line) hover:decoration-(--ink) underline underline-offset-4"
             >
               Read API docs
             </Link>
@@ -796,7 +787,7 @@ function AdminPage() {
         >
           <div className="title">
             <h1 className="ts-title">Whitelist</h1>
-            <p className="mt-1 text-sm font-normal text-[var(--muted)]">
+            <p className="mt-1 font-normal text-(--muted) text-sm">
               Only these Discord user IDs can sign in and use API keys.
             </p>
           </div>
@@ -815,7 +806,7 @@ function AdminPage() {
               value={discordIdInput}
               onChange={(e) => setDiscordIdInput(e.target.value)}
               disabled={submitting}
-              className="min-h-[2.875rem] flex-1 basis-[13rem] rounded-md border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 font-mono text-sm text-[var(--ink)] placeholder:font-sans placeholder:text-[var(--muted)] focus:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] disabled:opacity-60"
+              className="flex-1 bg-(--surface) disabled:opacity-60 px-3.5 py-2 border border-(--line) focus:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 min-h-11.5 placeholder:font-sans font-mono text-(--ink) placeholder:text-(--muted) text-sm basis-52"
             />
             <label htmlFor="whitelist-note" className="sr-only">
               Note
@@ -829,7 +820,7 @@ function AdminPage() {
               value={noteInput}
               onChange={(e) => setNoteInput(e.target.value)}
               disabled={submitting}
-              className="min-h-[2.875rem] flex-1 basis-[10rem] rounded-md border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] disabled:opacity-60"
+              className="flex-1 bg-(--surface) disabled:opacity-60 px-3.5 py-2 border border-(--line) focus:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 min-h-11.5 text-(--ink) placeholder:text-(--muted) text-sm basis-40"
             />
             <button type="submit" disabled={submitting} className="ts-button">
               {submitting ? 'Adding…' : 'Add user'}
@@ -840,7 +831,7 @@ function AdminPage() {
             {error ? (
               <p
                 role="alert"
-                className="rounded-md border border-[var(--danger-line)] bg-[var(--danger-bg)] px-4 py-2.5 text-sm text-[var(--danger)]"
+                className="bg-(--danger-bg) px-4 py-2.5 border border-(--danger-line) rounded-md text-(--danger) text-sm"
               >
                 {error}
               </p>
@@ -865,27 +856,18 @@ function AdminPage() {
                     <th scope="row" data-code="" className="font-mono text-sm">
                       {id}
                     </th>
-                    <td
-                      data-label="Note"
-                      className="text-sm text-[var(--muted)]"
-                    >
+                    <td data-label="Note" className="text-(--muted) text-sm">
                       Bootstrap owner
                     </td>
-                    <td
-                      data-label="Source"
-                      className="text-sm text-[var(--muted)]"
-                    >
+                    <td data-label="Source" className="text-(--muted) text-sm">
                       Env
                     </td>
-                    <td
-                      data-label="Added"
-                      className="text-sm text-[var(--muted)]"
-                    >
+                    <td data-label="Added" className="text-(--muted) text-sm">
                       —
                     </td>
                     <td
                       data-label="Actions"
-                      className="text-end text-sm text-[var(--muted)]"
+                      className="text-(--muted) text-sm text-end"
                     >
                       Read-only
                     </td>
@@ -907,24 +889,24 @@ function AdminPage() {
                         </th>
                         <td
                           data-label="Note"
-                          className="text-sm text-[var(--muted)]"
+                          className="text-(--muted) text-sm"
                         >
                           {entry.note || '—'}
                         </td>
                         <td
                           data-label="Source"
-                          className="text-sm text-[var(--muted)]"
+                          className="text-(--muted) text-sm"
                         >
                           Database
                         </td>
                         <td
                           data-label="Added"
-                          className="text-sm text-[var(--muted)]"
+                          className="text-(--muted) text-sm"
                         >
                           {formatDate(entry.createdAt)}
                         </td>
                         <td data-cell="actions">
-                          <div className="flex flex-wrap items-center justify-end gap-2">
+                          <div className="flex flex-wrap justify-end items-center gap-2">
                             <button
                               type="button"
                               onClick={() =>
@@ -938,7 +920,7 @@ function AdminPage() {
                                   ? 'Cannot remove your own account'
                                   : undefined
                               }
-                              className="cursor-pointer whitespace-nowrap rounded-md border border-transparent px-2.5 py-1.5 text-sm font-medium text-[var(--muted)] hover:border-[var(--danger-line)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-50"
+                              className="hover:bg-(--danger-bg) disabled:opacity-50 px-2.5 py-1.5 border border-transparent hover:border-(--danger-line) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--muted) hover:text-(--danger) text-sm whitespace-nowrap cursor-pointer disabled:cursor-not-allowed"
                             >
                               {busyId === `wl:${entry.discordId}`
                                 ? 'Removing…'
@@ -952,10 +934,7 @@ function AdminPage() {
 
                 {envWhitelist.length === 0 && whitelist.length === 0 ? (
                   <tr>
-                    <td
-                      colSpan={5}
-                      className="py-8 text-sm text-[var(--muted)]"
-                    >
+                    <td colSpan={5} className="py-8 text-(--muted) text-sm">
                       No whitelisted users found.
                     </td>
                   </tr>
@@ -966,7 +945,7 @@ function AdminPage() {
 
           <div className="scope">
             <span>
-              <strong className="font-semibold text-[var(--ink)]">
+              <strong className="font-semibold text-(--ink)">
                 {stats.whitelistedUsers}
               </strong>{' '}
               {stats.whitelistedUsers === 1 ? 'account' : 'accounts'}{' '}
@@ -974,7 +953,7 @@ function AdminPage() {
             </span>
             <span>
               Env IDs come from{' '}
-              <code className="font-mono text-[var(--ink)]">
+              <code className="font-mono text-(--ink)">
                 DISCORD_ALLOWED_USER_IDS
               </code>
             </span>

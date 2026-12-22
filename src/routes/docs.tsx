@@ -71,31 +71,31 @@ function DocsPage() {
         <h1 id="api-heading" className="ts-opener-title">
           API
         </h1>
-        <p className="mt-2 max-w-2xl text-base text-[var(--muted)]">
+        <p className="mt-2 max-w-2xl text-base text-(--muted)">
           Use Bearer API keys from whitelisted Discord accounts, or call{' '}
-          <code className="font-mono text-[var(--ink)]">POST /api/shorten</code>{' '}
-          from the same host.
+          <code className="font-mono text-(--ink)">POST /api/shorten</code> from
+          the same host.
         </p>
 
         <div className="ts-api-list">
           <div className="ts-api-row">
             <div>
-              <h2 className="text-base font-semibold text-[var(--ink)]">
+              <h2 className="text-base font-semibold text-(--ink)">
                 <code className="font-mono">POST /api/shorten</code>
               </h2>
-              <p className="mt-1 text-sm text-[var(--muted)]">
+              <p className="mt-1 text-sm text-(--muted)">
                 Create a short link. API key is optional for same-host requests.
                 Returns HTTP 201 with{' '}
-                <code className="font-mono text-[var(--ink)]">code</code>,{' '}
-                <code className="font-mono text-[var(--ink)]">shortUrl</code>,{' '}
-                <code className="font-mono text-[var(--ink)]">url</code>,{' '}
-                <code className="font-mono text-[var(--ink)]">clicks</code>, and{' '}
-                <code className="font-mono text-[var(--ink)]">createdAt</code>.
+                <code className="font-mono text-(--ink)">code</code>,{' '}
+                <code className="font-mono text-(--ink)">shortUrl</code>,{' '}
+                <code className="font-mono text-(--ink)">url</code>,{' '}
+                <code className="font-mono text-(--ink)">clicks</code>, and{' '}
+                <code className="font-mono text-(--ink)">createdAt</code>.
               </p>
               <button
                 type="button"
                 onClick={() => copyText('shorten', shortenCmd)}
-                className="mt-3 cursor-pointer rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                className="bg-(--surface) mt-3 px-3 py-1.5 border border-(--line) hover:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) text-sm cursor-pointer"
               >
                 {copiedId === 'shorten' ? 'Copied' : 'Copy curl'}
               </button>
@@ -107,20 +107,18 @@ function DocsPage() {
 
           <div className="ts-api-row">
             <div>
-              <h2 className="text-base font-semibold text-[var(--ink)]">
+              <h2 className="font-semibold text-(--ink) text-base">
                 <code className="font-mono">GET /api/links</code>
               </h2>
-              <p className="mt-1 text-sm text-[var(--muted)]">
+              <p className="mt-1 text-(--muted) text-sm">
                 List the 50 newest links, or pass{' '}
-                <code className="font-mono text-[var(--ink)]">
-                  ?code=Ab12Cd
-                </code>{' '}
-                for one link and its click count.
+                <code className="font-mono text-(--ink)">?code=Ab12Cd</code> for
+                one link and its click count.
               </p>
               <button
                 type="button"
                 onClick={() => copyText('get', getCmd)}
-                className="mt-3 cursor-pointer rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                className="bg-(--surface) mt-3 px-3 py-1.5 border border-(--line) hover:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) text-sm cursor-pointer"
               >
                 {copiedId === 'get' ? 'Copied' : 'Copy curl'}
               </button>
@@ -132,20 +130,17 @@ function DocsPage() {
 
           <div className="ts-api-row">
             <div>
-              <h2 className="text-base font-semibold text-[var(--ink)]">
+              <h2 className="font-semibold text-(--ink) text-base">
                 <code className="font-mono">DELETE /api/links</code>
               </h2>
-              <p className="mt-1 text-sm text-[var(--muted)]">
+              <p className="mt-1 text-(--muted) text-sm">
                 Delete a link by passing{' '}
-                <code className="font-mono text-[var(--ink)]">
-                  ?code=Ab12Cd
-                </code>
-                .
+                <code className="font-mono text-(--ink)">?code=Ab12Cd</code>.
               </p>
               <button
                 type="button"
                 onClick={() => copyText('delete', deleteCmd)}
-                className="mt-3 cursor-pointer rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                className="bg-(--surface) mt-3 px-3 py-1.5 border border-(--line) hover:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) text-sm cursor-pointer"
               >
                 {copiedId === 'delete' ? 'Copied' : 'Copy curl'}
               </button>

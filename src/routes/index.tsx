@@ -94,7 +94,7 @@ function Home() {
           <h1 id="shorten-heading" className="ts-opener-title">
             Shorten a link
           </h1>
-          <p className="mt-2 text-base text-[var(--muted)]">
+          <p className="mt-2 text-(--muted) text-base">
             Paste any URL to get a maaii.de short link.
           </p>
         </div>
@@ -114,7 +114,7 @@ function Home() {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             disabled={submitting}
-            className="min-h-[3.125rem] min-w-0 flex-1 basis-[15rem] rounded-md border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] disabled:opacity-60"
+            className="min-h-12.5 min-w-0 flex-1 basis-60 rounded-md border border-(--line) bg-(--surface) px-4 py-2.5 text-base text-(--ink) placeholder:text-(--muted) focus:border-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ink) disabled:opacity-60"
           />
           <button type="submit" disabled={submitting} className="ts-button">
             {submitting ? 'Shortening…' : 'Shorten link'}
@@ -129,7 +129,7 @@ function Home() {
           {error ? (
             <p
               role="alert"
-              className="rounded-md border border-[var(--danger-line)] bg-[var(--danger-bg)] px-4 py-2.5 text-sm text-[var(--danger)]"
+              className="rounded-md border border-(--danger-line) bg-(--danger-bg) px-4 py-2.5 text-sm text-(--danger)"
             >
               {error}
             </p>
@@ -139,29 +139,29 @@ function Home() {
             <div
               role="status"
               aria-label="New short link"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--line)] bg-[var(--selected)] px-4 py-3"
+              className="flex flex-wrap justify-between items-center gap-3 bg-(--selected) px-4 py-3 border border-(--line) rounded-md"
             >
-              <div className="min-w-0 flex-1">
+              <div className="flex-1 min-w-0">
                 <a
                   href={`/${latest.code}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-[0.96875rem] font-semibold text-[var(--ink)] underline decoration-[var(--ink)] underline-offset-4 break-all"
+                  className="font-mono font-semibold text-[0.96875rem] text-(--ink) decoration-(--ink) underline underline-offset-4 break-all"
                 >
                   {latest.shortUrl}
                 </a>
                 <p
                   title={latest.url}
-                  className="mt-0.5 truncate text-sm text-[var(--muted)]"
+                  className="mt-0.5 text-(--muted) text-sm truncate"
                 >
                   {latest.url}
                 </p>
               </div>
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => handleCopy(latest.shortUrl)}
-                  className="cursor-pointer rounded-md border border-[var(--ink)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] hover:bg-[var(--paper)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                  className="bg-(--surface) hover:bg-(--paper) px-3 py-1.5 border border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) text-sm cursor-pointer"
                 >
                   {copied ? 'Copied' : 'Copy link'}
                 </button>
@@ -169,7 +169,7 @@ function Home() {
                   href={`/${latest.code}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                  className="bg-(--surface) px-3 py-1.5 border border-(--line) hover:border-(--ink) rounded-md focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) text-sm"
                 >
                   Open link
                 </a>
@@ -178,11 +178,11 @@ function Home() {
           ) : null}
         </div>
 
-        <p className="text-sm text-[var(--muted)]">
+        <p className="text-(--muted) text-sm">
           Need API access?{' '}
           <Link
             to="/docs"
-            className="font-medium text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+            className="focus-visible:outline-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 font-medium text-(--ink) decoration-(--line) hover:decoration-(--ink) underline underline-offset-4"
           >
             Read API docs
           </Link>
